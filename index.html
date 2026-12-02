@@ -196,7 +196,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;letter-spacing:.05em;line
 .trust{background:none}.trust-i{font-size:13px;letter-spacing:.06em}.trust-i svg{color:var(--ink-2)}
 .sec{padding:76px 0}.sec-tint{background:none}.sec-h h2{font-size:clamp(22px,3vw,30px)}
 .more{color:var(--ink-2);font:600 11.5px var(--display);letter-spacing:.18em;text-transform:uppercase}.more:hover{color:var(--ink)}
-.card:hover{box-shadow:none;transform:none;border-color:var(--line-2)}.card-art{background:var(--paper-2)}.card-art svg,.pd-main svg{filter:saturate(.82) brightness(.94)}
+.card:hover{box-shadow:none;transform:none;border-color:var(--line-2)}.card-art{background:var(--paper-2)}.card-art::after,.pd-main::after{content:'';position:absolute;inset:0;background:rgba(11,11,14,.07);pointer-events:none}.pd-main{position:relative}
 .card-b h3{font:400 15px/1.35 var(--display);letter-spacing:.04em;min-height:2.7em}.card-b h3 a:hover{color:var(--rose)}
 .chip-b{background:var(--glass);color:var(--ink-2);border-color:var(--line)}.chip-d{background:var(--rose);color:var(--on)}
 .fav{background:var(--glass);box-shadow:none;color:var(--ink-2)}
@@ -274,6 +274,8 @@ button,a,.btn{touch-action:manipulation}
 .lines b,.dr-b b,.line-r b,.sum-r b{white-space:nowrap}
 @media (max-width:760px){.co legend{font-size:16px;letter-spacing:.04em}.line-n{font-size:15px}.drawer{width:min(380px,100vw)}}
 
+#app .sec,#app .news,#app .seo{content-visibility:auto;contain-intrinsic-size:auto 640px}
+#app .sec:first-of-type{content-visibility:visible}
 /* ===== motion layer: every click gets a transition ===== */
 html{scrollbar-gutter:stable}
 html:root body{font-weight:500}
@@ -298,7 +300,7 @@ html:root .sov-f .btn{flex:none;min-width:0;height:48px;min-height:48px;padding:
 body,button,input,select,textarea,code,summary{font-family:var(--display)}
 .rail{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 .rail.scrolling .card,.rail.scrolling .card *{pointer-events:none}
-.card-art svg{will-change:transform;backface-visibility:hidden}
+.card-art svg{backface-visibility:hidden}
 .rail-btn{top:calc(clamp(120px,13.5vw,165px) - 20px);width:40px;height:40px}
 .rail-btn.l{left:8px}.rail-btn.r{right:8px}
 .rail-wrap.at-start>.rail-btn.l,.rail-wrap.at-end>.rail-btn.r,.rail-wrap.no-scroll>.rail-btn{opacity:0;pointer-events:none;transform:scale(.8)}
@@ -335,19 +337,19 @@ input:not([type=checkbox]),select,textarea{transition:border-color .2s,box-shado
 .fav svg{transition:transform .25s,fill .25s,stroke .25s}.fav:hover svg{transform:scale(1.12)}
 .acc summary::after{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.acc details[open] summary::after{transform:rotate(45deg)}.acc details.closing summary::after{transform:none}
 .promo-s{transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}.promo-s.on{transform:none}
-#app.pg-out{opacity:0;transform:translateY(-6px);transition:opacity .15s ease,transform .15s ease}
-#app.pg-in{animation:pgIn .55s cubic-bezier(.2,.7,.2,1)}
-@keyframes pgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#app.pg-out{opacity:0;transition:opacity .12s ease}
+#app.pg-in{animation:pgFade .3s ease}
+@keyframes pgFade{from{opacity:0}to{opacity:1}}
 @keyframes itemIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 .grid>*,.rail>*,.camp>*,.how>*,.trust-g>*,.chips>*,.prov>*,.lines>*,.sug>*{animation:itemIn .6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*45ms) backwards}
 .drawer.on .dr-l>li{animation:itemIn .5s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*35ms + .12s) backwards}
 .empty-p,.ty>:nth-child(n+2){animation:itemIn .6s cubic-bezier(.2,.7,.2,1) .15s backwards}
-.rv>.wrap{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv:not(.in)>.wrap{opacity:0;transform:translateY(26px)}.rv:not(.in) *{animation-play-state:paused}
+.rv>.wrap{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv:not(.in)>.wrap{opacity:0;transform:translateY(26px)}.rv:not(.in) :is(.grid,.rail,.camp,.how,.trust-g,.chips,.prov)>*{animation:none}
 .seo.rv{transition:opacity .8s ease,transform .8s ease}.seo.rv:not(.in){opacity:0;transform:translateY(18px)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero-copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}.hero-copy .eyebrow{animation-delay:.1s}.hero-copy h1{animation-delay:.25s}.hero-copy .lead{animation-delay:.5s}.hero-copy .hero-cta{animation-delay:.65s}
 @keyframes ruleIn{from{transform:scaleX(0)}}.hero-copy::before{animation:ruleIn 1s cubic-bezier(.2,.7,.2,1) backwards}
-@keyframes trackIn{from{letter-spacing:.42em;opacity:0}}.hero h1 .script{animation:trackIn 1.5s cubic-bezier(.2,.7,.2,1) .25s backwards}
+@keyframes trackIn{from{transform:scale(1.06);opacity:0}}.hero h1 .script{animation:trackIn 1.5s cubic-bezier(.2,.7,.2,1) .25s backwards}
 .slidein{animation:slideK .32s cubic-bezier(.2,.8,.2,1)}.slideback{animation:slideBK .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes slideK{from{opacity:0;transform:translateX(26px)}}@keyframes slideBK{from{opacity:0;transform:translateX(-26px)}}
 .fx-in{animation:fxK .38s cubic-bezier(.2,.7,.2,1)}@keyframes fxK{from{opacity:0;transform:translateY(8px)}}
